@@ -40,7 +40,7 @@ end
 
 ## How sure is each part
 
-Nothing in this file has run in the real game yet (written 2026-12-18 while the game was in use). Two things stand in for that:
+Calls marked *Used in the game* do the same as scripts that have run in the real game. As a whole this API has only been tested against a fake one. Two things stand in for that:
 
 - `tests/api_test.lua <Scripts folder>` runs every call against a fake game that stops on a wrong type, the way the real one crashes.
 - **Mods > General > Check the game API** asks the real game every reading question once and writes the answers to `UE4SS.log` as `api:` lines, with a count of what failed. It changes nothing. Press it once with a save loaded and on a boat; the log then shows which calls are right.
@@ -55,7 +55,7 @@ Calls marked *as the mods do* are done exactly the way a mod here already does i
 | `Game.is(o, "VoyageBoatPawn")` | whether `o` is of that class: a game class, an engine class (`"Actor"`), or a full path. `false` for nil and deleted objects. |
 | `Game.all(class)`, `Game.one(class)` | every loaded object of a class, or the first. Cheap; ask each time. |
 | `Game.kind(o)`, `Game.path(o)` | `"BP_Boat_Barge_C"`; the full path, to remember which one it was. |
-| `Game.message(title, body, opts)` | a message in the game's own list. `opts`: `id` (same id replaces), `footer`, `primary`, `throttle`. *As Autopilot does.* |
+| `Game.message(title, body, opts)` | a message in the game's own list. `opts`: `id` (same id replaces), `footer`, `primary`, `throttle`. *Used in the game.* |
 | `Game.trace(from, to, opts)` | the first thing between two places: `{ at, normal, distance, component, actor }` or nil. `opts`: `ignore = { actors }`, `radius`, `hitPlayer`. *The line as the mods do; the ball is new.* |
 | `Game.camera()`, `Game.lookingAt(reach)` | `{ at, forward, pitch, yaw, roll, fov }`; what the player looks at within `reach` cm (500). |
 | `Game.playing()`, `Game.version()`, `Game.seconds()` | a save is running; `{ major, minor, patch, build }`; seconds of world time. |
@@ -88,16 +88,16 @@ Calls marked *as the mods do* are done exactly the way a mod here already does i
 | `World.weather(at)` | the same without the time, for a place. |
 | `World.wind(at)`, `World.sun()` | a velocity; the sun's direction. |
 | `World.temperature(at)` | `{ air, ambient, felt }`. |
-| `World.depth(at)` | water depth in cm from the seabed service; nil in a world without it. *As Autopilot does.* |
+| `World.depth(at)` | water depth in cm from the seabed service; nil in a world without it. *Used in the game.* |
 | `World.waterLevel(at)`, `World.inWater(at)`, `World.indoors(at)`, `World.light(at)` | height of the surface; under water; under a roof; the game's light amount there. |
 
 ## Menu.map
 
 | Call | Gives |
 |---|---|
-| `Map.icons()` | `{ { index, id, x, y } }`, in the order placed. *As Autopilot does.* |
+| `Map.icons()` | `{ { index, id, x, y } }`, in the order placed. *Used in the game.* |
 | `Map.addIcon(id, x, y)`, `Map.removeIcon(index)` | `id` is the name of one of the game's icon kinds: take it from an icon the player placed. |
-| `Map.waypoint()` | where the player's waypoint is, or nil. *As Autopilot does.* |
+| `Map.waypoint()` | where the player's waypoint is, or nil. *Used in the game.* |
 | `Map.nearest(kind, at)` | id and place of the nearest `"boat"`, `"location"`, `"portal"`, `"event"`, `"unit"`, `"custom"`, `"waypoint"`, `"player"`. |
 | `Map.where(id)`, `Map.describe(id)` | the place; `{ name, title, group }`. |
 
@@ -105,15 +105,15 @@ Calls marked *as the mods do* are done exactly the way a mod here already does i
 
 | Call | Gives |
 |---|---|
-| `Boats.all()`, `Boats.mine()`, `Boats.nearest(at, within)` | all loaded boats; the one within 60 m of the player. *As Autopilot does.* |
-| `Boats.of(actor)` | the boat an actor is, is fixed to, or belongs to as a module. *As Ship Guard does.* |
+| `Boats.all()`, `Boats.mine()`, `Boats.nearest(at, within)` | all loaded boats; the one within 60 m of the player. *Used in the game.* |
+| `Boats.of(actor)` | the boat an actor is, is fixed to, or belongs to as a module. *Used in the game.* |
 | `Boats.read(boat)` | `{ kind, path, at, yaw, speed, steering, throttle, enginePower, anchored }`; speed in m/s. |
-| `Boats.resource(boat, name)` | have and most of `electricity`, `diesel`, `petrol`, `methane`, `oil`, `freshWater`, `saltWater`, `oxygen`, `steam`, `heat` ... on board. *As Autopilot does.* |
-| `Boats.anchors(boat, down)` | drops or lifts them. *As Autopilot does.* |
+| `Boats.resource(boat, name)` | have and most of `electricity`, `diesel`, `petrol`, `methane`, `oil`, `freshWater`, `saltWater`, `oxygen`, `steam`, `heat` ... on board. *Used in the game.* |
+| `Boats.anchors(boat, down)` | drops or lifts them. *Used in the game.* |
 | `Boats.modules(boat)` | the machines on board. |
 | `Modules.of(actor)`, `Modules.read(module)`, `Modules.amount(module, name)` | an actor's module; `{ item, owner, power, broken, durability, maxDurability }`; have and most of a resource in it. |
 
-Steering a boat is not here: Autopilot does it through the boat's own wheel and throttle switches, see the top of `mods/Autopilot/mod.lua`.
+Steering a boat is not here; a script can do it through the boat's own wheel and throttle switches.
 
 ## Menu.storage
 
@@ -121,7 +121,7 @@ An item can be given as a `Menu.items` handle, a full path, or the game's own it
 
 | Call | Gives |
 |---|---|
-| `Storage.contents(inv)` | `{ { slot, item, count } }`. *As Container Utils does.* |
+| `Storage.contents(inv)` | `{ { slot, item, count } }`. *Used in the game.* |
 | `Storage.amount(inv, item)`, `Storage.put(inv, item, n)`, `Storage.remove(inv, item, n)` | count; how many fitted; how many were taken (they are gone). *As `Menu.items` does.* |
 | `Storage.name(inv)`, `Storage.owner(inv)`, `Storage.of(actor)`, `Storage.all()` | the player's name for it; its actor; an actor's inventories; every loaded one (not every frame). |
 | `Storage.near(at, range)` | the containers crafting would use from there. `range` 0 or nothing is the game's own reach. |
@@ -141,11 +141,11 @@ Nothing here starts, completes or changes a quest.
 
 | Call | Gives |
 |---|---|
-| `Damage.on(fn(hit))` | before the game applies a hit to something with health: `hit.target`, `hit.part`, `hit.amount`, `hit.causer`, `hit.byPlayer`, `hit.set(x)` (0 blocks it). *As Ship Guard does.* |
+| `Damage.on(fn(hit))` | before the game applies a hit to something with health: `hit.target`, `hit.part`, `hit.amount`, `hit.causer`, `hit.byPlayer`, `hit.set(x)` (0 blocks it). *Used in the game.* |
 | `Damage.health(actor)` | its health, or nil. |
-| `Damage.deal(actor, amount)`, `Damage.repair(actor, amount)` | through the game's own `TakeDamage`; both answer the health afterwards. *Repairing as Ship Guard does.* |
+| `Damage.deal(actor, amount)`, `Damage.repair(actor, amount)` | through the game's own `TakeDamage`; both answer the health afterwards. *Repairing: used in the game.* |
 
-Ship parts, modules, engines, boats and crates have this health; enemies and the player do not (use `Player.on("hurt")` for the player). Boats and engines take a hit a second time on a path no script sees; `mods/ShipGuard/mod.lua` explains it and how it deals with it.
+Ship parts, modules, engines, boats and crates have this health; enemies and the player do not (use `Player.on("hurt")` for the player). Boats and engines take a hit a second time on a path no script sees. Giving the lost health back a frame later works.
 
 ## Adding to it
 
