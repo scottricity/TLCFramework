@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.pak binary
+*.utoc binary
+*.ucas binary
+*.uasset binary
+*.exe binary
+*.glb binary
+*.png binary

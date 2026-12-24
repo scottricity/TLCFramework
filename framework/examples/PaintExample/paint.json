@@ -1,0 +1,14 @@
+{
+  "name": "Compass",
+  "title": "True North",
+  "description": "“Every map is wrong by now. The star is not.”",
+  "image": "art.png",
+  "mode": "emblem",
+  "base": "#e8dcc0",
+  "parts": {
+    "Boat/Deck": { "base": "#8a5a34" },
+    "Character": { "base": "#123248" },
+    "Character/Scarf": { "base": "#f0781e" }
+  },
+  "unlock": true
+}

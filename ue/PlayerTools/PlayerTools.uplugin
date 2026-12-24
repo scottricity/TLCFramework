@@ -1,0 +1,3 @@
+{ "FileVersion": 3, "Version": 1, "VersionName": "1.0", "FriendlyName": "PlayerTools", "Description": "Editor only: makes a skeletal mesh on the game's own skeleton from the files of tools/playermodel. Never shipped.",
+  "Category": "TLC", "CanContainContent": false, "Installed": false,
+  "Modules": [ { "Name": "PlayerTools", "Type": "Editor", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] } ] }

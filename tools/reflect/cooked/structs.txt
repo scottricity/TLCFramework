@@ -1,0 +1,351 @@
+enum ESkyLightSourceType
+    0 SLS_CapturedScene
+    1 SLS_SpecifiedCubemap
+    2 SLS_MAX
+struct SwarmDebugOptions size 0x4
+    Bool bDistributionEnabled 0x1 
+    Bool bForceContentExport 0x1 
+    Bool bInitialized 0x1 
+struct VoyageEquipmentAbilityActivationArgs size 0x150
+    Struct Origin 0x0 Vector
+    Struct Direction 0x18 Vector
+    Float ActivationMultiplier 0x30 
+    WeakObject InstigatorController 0x34 
+    WeakObject InstigatorActor 0x3c 
+    Int AttackID 0x44 
+    Struct TraceResult 0x48 HitResult
+    Int ActivationIndex 0x148 
+struct VoyageEquipmentAbilityChargeResult size 0x2
+    Bool bShouldActivate 0x1 
+    Bool bShouldRelease 0x1 
+enum ECombatDamageType
+    0 ECombatDamageType::Unknown
+    1 ECombatDamageType::Heat
+    2 ECombatDamageType::Cold
+    3 ECombatDamageType::Electric
+    4 ECombatDamageType::PhysicalForce
+    5 ECombatDamageType::Stun
+    6 ECombatDamageType::Organic
+    7 ECombatDamageType::Shred
+    8 ECombatDamageType::Count
+struct VoyageAttack size 0x1c0
+    Class DamageTypeClass 0x0 Class
+    Float Damage 0x8 
+    Float NoiseLoudness 0xc 
+    Float NoiseMaxRange 0x10 
+    Name NoiseTag 0x14 
+    Float DamageVariance 0x1c 
+    Float Velocity 0x20 
+    Float MaxRange 0x24 
+    Float InnerRadius 0x28 
+    Float OuterRadius 0x2c 
+    Float RadiusIncrementPerRange 0x30 
+    Float ImpulseOverride 0x34 
+    Bool bUseLineOfSight 0x1 
+    Bool bDamageInstigator 0x1 
+    Float RadialDamageFalloff 0x3c 
+    Struct DurationAttack 0x40 VoyageDurationAttack
+    Byte UnderlyingType 0x0 
+    Enum AttackType 0x54 ECombatAttackType
+    Struct Hit 0x58 HitResult
+    WeakObject Target 0x158 
+    WeakObject Instigator 0x160 
+    WeakObject DamageCauser 0x168 
+    Int AttackID 0x170 
+struct VoyageDamageResistance size 0xb8
+    Class FilterBySource 0x0 Class
+    Array FilterBySource 0x0 
+    Float DamageTypeResistanceReduction 0x1 
+    Byte UnderlyingType 0x0 
+    Enum DamageTypeResistanceReduction_Key 0x0 ECombatDamageType
+    Map DamageTypeResistanceReduction 0x10 
+    Float DamageTypeResistancePercentage 0x1 
+    Byte UnderlyingType 0x0 
+    Enum DamageTypeResistancePercentage_Key 0x0 ECombatDamageType
+    Map DamageTypeResistancePercentage 0x60 
+    Float GenericReduction 0xb0 
+    Float GenericResistance 0xb4 
+enum EVoyageEquipmentAvailabilityType
+    0 EVoyageEquipmentAvailabilityType::Unknown
+    1 EVoyageEquipmentAvailabilityType::Available
+    2 EVoyageEquipmentAvailabilityType::Unavailable
+    3 EVoyageEquipmentAvailabilityType::Cooldown
+    4 EVoyageEquipmentAvailabilityType::Broken
+    5 EVoyageEquipmentAvailabilityType::NoAmmo
+    6 EVoyageEquipmentAvailabilityType::NoMagazine
+enum EVoyageEquipmentActivationMode
+    0 EVoyageEquipmentActivationMode::Automatic
+    1 EVoyageEquipmentActivationMode::Single
+    2 EVoyageEquipmentActivationMode::Charge
+    3 EVoyageEquipmentActivationMode::ChargeAndTrigger
+    4 EVoyageEquipmentActivationMode::ChargeLoop
+    5 EVoyageEquipmentActivationMode::Disabled
+    6 EVoyageEquipmentActivationMode::Custom
+    7 EVoyageEquipmentActivationMode::Burst
+    8 EVoyageEquipmentActivationMode::DynamicCharge
+enum FVoyageAbilityDataStructType
+    0 FVoyageAbilityDataStructType::NotSet
+    1 FVoyageAbilityDataStructType::Equipment
+    2 FVoyageAbilityDataStructType::Weapon
+enum FVoyageAbilityConsumptionType
+    0 FVoyageAbilityConsumptionType::None
+    1 FVoyageAbilityConsumptionType::OnActivation
+    2 FVoyageAbilityConsumptionType::OnRelease
+    3 FVoyageAbilityConsumptionType::EachChargeTick
+struct VoyageAbilitySfxData size 0x98
+    Object AbilityActiveSound 0x0 SoundBase
+    Object AbilityMetaSound 0x8 SoundBase
+    Object AbilityActivationSound 0x10 SoundBase
+    Object ImpactSound 0x18 SoundBase
+    Object ImpactMetaSound 0x20 SoundBase
+    Object ActivationSystem 0x28 NiagaraSystem
+    Bool bSpawnSystemForEachActivation 0x1 
+    Struct ActivationSystemRotation 0x38 Rotator
+    Struct ActivationSystemScale 0x50 Vector
+    Object CustomSystem 0x68 NiagaraSystem
+    Object ChargeSystem 0x70 NiagaraSystem
+    Object ImpactSystem 0x78 NiagaraSystem
+    Object AttackSystem 0x80 NiagaraSystem
+    Class ChargeCameraShake 0x88 Class
+    Float ChargeCamereShakeMultiplier 0x90 
+struct VoyageAbilityDataStruct size 0x180
+    Float ActivationTime 0x4 
+    Float MinimumActivationMultiplier 0x8 
+    Float ActivationCooldown 0xc 
+    Float RandomSpreadAngle 0x10 
+    Int ItemsPerActivation 0x1 
+    Object ItemsPerActivation_Key 0x0 VoyageItem
+    Map ItemsPerActivation 0x18 
+    Byte UnderlyingType 0x0 
+    Enum ConsumptionType 0x68 FVoyageAbilityConsumptionType
+    Float ResourcePerActivation 0x1 
+    Byte UnderlyingType 0x0 
+    Enum ResourcePerActivation_Key 0x0 EModuleResourceType
+    Map ResourcePerActivation 0x70 
+    Int SubActivationCount 0xc0 
+    Float SubActivationDelay 0xc4 
+    Bool bPlayActivationSoundForEachSubActivation 0x1 
+    Bool bSubActivationDivideEffect 0x1 
+    Struct SfxData 0xd0 VoyageAbilitySfxData
+    Object CrosshairWidget 0x168 VoyageCrosshairWidgetData
+    Object ADSCrosshairWidget 0x170 VoyageCrosshairWidgetData
+    Object InspectCrosshairWidget 0x178 VoyageCrosshairWidgetData
+enum EVoyageEquipmentInteractSourceType
+    0 EVoyageEquipmentInteractSourceType::AttachmentInventory
+    1 EVoyageEquipmentInteractSourceType::PaintInventory
+enum EVoyageHolsterSlotType
+    0 EVoyageHolsterSlotType::Any
+    1 EVoyageHolsterSlotType::Primary
+    2 EVoyageHolsterSlotType::Secondary
+    3 EVoyageHolsterSlotType::Throw
+    4 EVoyageHolsterSlotType::Consumable
+    5 EVoyageHolsterSlotType::Overlay
+    6 EVoyageHolsterSlotType::Count
+enum EVoyageEquipmentConsumptionResult
+    0 EVoyageEquipmentConsumptionResult::Available
+    1 EVoyageEquipmentConsumptionResult::Unavailable
+    2 EVoyageEquipmentConsumptionResult::NoItem
+    3 EVoyageEquipmentConsumptionResult::NoResource
+    4 EVoyageEquipmentConsumptionResult::NoAmmo
+enum EVoyageEquipmentInterpState
+    0 EVoyageEquipmentInterpState::None
+    1 EVoyageEquipmentInterpState::InterpolateIn
+    2 EVoyageEquipmentInterpState::InterpolateOut
+    3 EVoyageEquipmentInterpState::Completed
+enum EVoyageEquipmentInterpStateType
+    0 EVoyageEquipmentInterpStateType::ADS
+    1 EVoyageEquipmentInterpStateType::Inspect
+    2 EVoyageEquipmentInterpStateType::Count
+enum EVoyageEquipmentPoseType
+    0 EVoyageEquipmentPoseType::Unarmed
+    1 EVoyageEquipmentPoseType::Rifle
+    2 EVoyageEquipmentPoseType::RightHand
+    3 EVoyageEquipmentPoseType::Grenade
+    4 EVoyageEquipmentPoseType::HeavyGrenade
+    5 EVoyageEquipmentPoseType::Consumable
+    6 EVoyageEquipmentPoseType::Glowstick
+enum EVoyageEquipmentAttachmenVisualizeType
+    0 EVoyageEquipmentAttachmenVisualizeType::None
+    1 EVoyageEquipmentAttachmenVisualizeType::Actor
+    2 EVoyageEquipmentAttachmenVisualizeType::StaticMesh
+struct VoyageEquipmentInterpStateConfig size 0x28
+    Bool bRequireHold 0x1 
+    Bool bExclusiveState 0x1 
+    Float InterpInSpeed 0x4 
+    Float InterpOutSpeed 0x8 
+    Float CameraInterpSpeed 0xc 
+    Class InteractClass 0x10 Class
+    Object EnterStateSound 0x18 SoundBase
+    Object ExitStateSound 0x20 SoundBase
+struct VoyageAbilityConfig size 0x18
+    Class AbilityComponentClass 0x0 Class
+    Bool bUseAbilityData 0x1 
+    Object Ability 0x10 VoyageAbilityData
+struct VoyageEquipmentAttachmentData size 0x20
+    Object AttachmentComponent 0x0 SceneComponent
+    Object ModifierComponents 0x0 VoyageEquipmentModifierComponent
+    Array ModifierComponents 0x8 
+    Object AttachmentItem 0x18 VoyageItemEquipmentAttachment
+enum EVoyageEquipmentOverlay
+    0 EVoyageEquipmentOverlay::Radial
+    1 EVoyageEquipmentOverlay::InventoryWeapon
+enum EVoyageItemCategory
+    0 EVoyageItemCategory::Undefined
+    1 EVoyageItemCategory::Seed
+    2 EVoyageItemCategory::Weapon
+    3 EVoyageItemCategory::FabricatorPattern_DEPRECATED
+    4 EVoyageItemCategory::GardenPattern_DEPRECATED
+    5 EVoyageItemCategory::Organic
+    6 EVoyageItemCategory::FoodMaterial
+    7 EVoyageItemCategory::HumanObject_DEPRECATED
+    8 EVoyageItemCategory::MultiToolBuilderPattern_DEPRECATED
+    9 EVoyageItemCategory::Ammo
+    10 EVoyageItemCategory::EmptyContainer_DEPRECATED
+    11 EVoyageItemCategory::Grenade
+    12 EVoyageItemCategory::Armor
+    13 EVoyageItemCategory::Cable
+    14 EVoyageItemCategory::Consumable
+    15 EVoyageItemCategory::Backpack
+    16 EVoyageItemCategory::Item
+    17 EVoyageItemCategory::Magazine
+    18 EVoyageItemCategory::Module
+    19 EVoyageItemCategory::Part
+    20 EVoyageItemCategory::Equipment
+    21 EVoyageItemCategory::Attachment
+    22 EVoyageItemCategory::Material
+    23 EVoyageItemCategory::InventoryContainer
+    24 EVoyageItemCategory::Food
+    25 EVoyageItemCategory::Memory
+    26 EVoyageItemCategory::Paint
+    27 EVoyageItemCategory::Decoration
+    28 EVoyageItemCategory::Trash
+    29 EVoyageItemCategory::Cartridge
+    30 EVoyageItemCategory::Quest
+struct VoyageItemDropVariation size 0x118
+    SoftObject RenderAsset 0x0 StreamableRenderAsset
+    SoftObject FarProxyMesh 0x28 StaticMesh
+    SoftObject PhysicalMaterialOverride 0x50 VoyagePhysicalMaterial
+    SoftObject MaterialOverridesBySlotName 0x1 MaterialInterface
+    Name MaterialOverridesBySlotName_Key 0x0 
+    Map MaterialOverridesBySlotName 0x78 
+    SoftObject MaterialOverridesBySlotIndex 0x1 MaterialInterface
+    Int MaterialOverridesBySlotIndex_Key 0x0 
+    Map MaterialOverridesBySlotIndex 0xc8 
+struct VoyageSwarmParticle size 0x130
+    Object SwarmTemplate 0x0 VoyageSwarmTemplate
+    Struct Location 0x8 Vector
+    Struct Velocity 0x20 Vector
+    Struct Rotation 0x40 Quat
+    WeakObject HitComponent 0x60 
+    WeakObject Instigator 0x68 
+    Int SelectedVolumeID 0x70 
+    Bool bDestroyOnUnload 0x1 
+    Bool bSleeping 0x1 
+struct VoyageSwarmMesh size 0x10
+    Object StaticMesh 0x0 StaticMesh
+    Bool bCenterToParticleBottom 0x1 
+enum EVoyageSwarmAllegiance
+    0 EVoyageSwarmAllegiance::Neutral
+    1 EVoyageSwarmAllegiance::Player
+    2 EVoyageSwarmAllegiance::Enemy
+enum EVoyageSwarmAttractorType
+    0 EVoyageSwarmAttractorType::Undefined
+    1 EVoyageSwarmAttractorType::Default
+    2 EVoyageSwarmAttractorType::Player
+    3 EVoyageSwarmAttractorType::Enemy
+    4 EVoyageSwarmAttractorType::Electricity
+    5 EVoyageSwarmAttractorType::Petrol
+    6 EVoyageSwarmAttractorType::Boat
+    7 EVoyageSwarmAttractorType::Decoy
+enum EVoyageSwarmLightReactionType
+    0 EVoyageSwarmLightReactionType::NoReaction
+    1 EVoyageSwarmLightReactionType::AvoidLight
+    2 EVoyageSwarmLightReactionType::AttractedToLight
+enum EVoyageSwarmLightReactionMovementType
+    0 EVoyageSwarmLightReactionMovementType::NoReaction
+    1 EVoyageSwarmLightReactionMovementType::SlowInLight
+    2 EVoyageSwarmLightReactionMovementType::SlowInDarkness
+enum EVoyageSwarmTemperatureReactionType
+    0 EVoyageSwarmTemperatureReactionType::NoReaction
+    1 EVoyageSwarmTemperatureReactionType::AttractedToHeat
+    2 EVoyageSwarmTemperatureReactionType::AttractedToCold
+enum EVoyageSwarmMovement
+    0 EVoyageSwarmMovement::Stationary
+    1 EVoyageSwarmMovement::Default
+    2 EVoyageSwarmMovement::Steer
+struct VoyageSwarmAttractorDamageSettings size 0x60
+    Float Multiplier 0x0 
+    Float DamageMultiplier 0x4 
+    Float DamageMultiplierSelf 0x8 
+    Float DamageMultiplierResources 0x1 
+    Byte UnderlyingType 0x0 GetVisibleHighlightedActorsScreenPositions
+    Enum DamageMultiplierResources_Key 0x0 EModuleResourceType
+    Map DamageMultiplierResources 0x10 
+struct VoyageSwarmAttractorSettings size 0x1c
+    Byte UnderlyingType 0x0 
+    Enum Type 0x0 EVoyageSwarmAttractorType
+    Float Range 0x4 
+    Float RangeMinimum 0x8 
+    Float Multiplier 0xc 
+    Float Damage 0x10 
+    Float Velocity 0x14 
+    Float MaxVelocityIncrease 0x18 
+struct VoyageSwarmTemplateRange size 0xc
+    Float Min 0x0 
+    Float Max 0x4 
+    Float Exponent 0x8 
+struct VoyageSwarmLightReaction size 0x28
+    Struct ColorFilter 0x0 LinearColor
+    Byte UnderlyingType 0x0 
+    Enum LightReaction 0x10 EVoyageSwarmLightReactionType
+    Float LightReactionThreshold 0x14 
+    Float LightReactionStrength 0x18 
+    Float LightReactionClamp 0x1c 
+    Float DamageFromLight 0x20 
+    Float DamageFromLightThreshold 0x24 
+struct VoyageSwarmTemperatureReaction size 0x20
+    Float TemperatureThresholdMin 0x0 
+    Float TemperatureThresholdMax 0x4 
+    Byte UnderlyingType 0x0 
+    Enum TemperatureReaction 0x8 EVoyageSwarmTemperatureReactionType
+    Float TemperatureReactionStrength 0xc 
+    Float TemperatureReactionClamp 0x10 
+    Float MovementMultiplier 0x14 
+    Float DamageFromTemperature 0x18 
+    Float DamageFromTemperatureThreshold 0x1c 
+struct VoyageWeaponDataStruct size 0x458
+    Bool bCanFire 0x1 
+    Struct Attack 0x190 VoyageAttack
+    Bool bPerformAttack 0x1 
+    Bool bApplySweepAttack 0x1 
+    SoftClass ProjectileClass 0x358 Actor
+    SoftObject ProjectilePreviewMesh 0x380 StaticMesh
+    Float ProjectileMaxLifetime 0x3a8 
+    Float ProjectileDurability 0x3ac 
+    Struct LinearRecoilMin 0x3b0 Vector
+    Struct LinearRecoilMax 0x3c8 Vector
+    Struct AngularRecoilMin 0x3e0 Vector
+    Struct AngularRecoilMax 0x3f8 Vector
+    Struct ControllerVerticalRecoilRange 0x410 Vector2D
+    Struct ControllerHorizontalRecoilRange 0x420 Vector2D
+    Float ControllerRecoilMul 0x430 
+    Float ControllerRecoilADSMul 0x434 
+    Float LinearRecoilStiffness 0x438 
+    Float LinearRecoilDamping 0x43c 
+    Float AngularRecoilStiffness 0x440 
+    Float AngularRecoilDamping 0x444 
+    Float ReloadCooldownMultiplier 0x448 
+    Float DirectionVariance 0x44c 
+    Object ProjectileTemplate 0x450 Actor
+enum EPhysicsMovementType
+    0 EPhysicsMovementType::Static
+    1 EPhysicsMovementType::Kinematic
+    2 EPhysicsMovementType::Simulated
+    3 EPhysicsMovementType::Default
+struct RigUnit_HierarchySetPhysicsBodyMovementType size 0x28
+    Struct PhysicsBodyComponentKey 0x10 RigComponentKey
+    Byte UnderlyingType 0x0 
+    Enum MovementType 0x24 EPhysicsMovementType
+enum EInterchangeSkyLightSourceType
+    0 EInterchangeSkyLightSourceType::CapturedScene
+    1 EInterchangeSkyLightSourceType::SpecifiedCubemap

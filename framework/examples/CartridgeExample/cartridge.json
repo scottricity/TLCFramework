@@ -1,0 +1,6 @@
+{
+  "mod": "CartridgeExample",
+  "title": "Lifeboat",
+  "description": "The smallest complete cartridge: steer the boat, catch the crates. Copy this folder to start your own.",
+  "sounds": { "sunk": "MTS_Sys_Peco_Game_Athletics_Fault" }
+}

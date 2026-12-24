@@ -1,0 +1,32 @@
+{
+  "mod": "ItemExample",
+  "items": [
+    {
+      "name": "DA_ItemExample_Crate",
+      "like": "DA_Prop_WorkTable",
+      "title": "Example Crate",
+      "description": "A decoration with its own model. Build it from the build menu.",
+      "model": "crate.glb",
+      "recipe": { "DA_Material_Iron": 3, "DA_Material_Plastic": 1 },
+      "set": { "Weight": 25, "CraftTime": 3 },
+      "unlock": true
+    },
+    {
+      "name": "DA_ItemExample_Core",
+      "like": "DA_Part_BatteryCell",
+      "title": "Example Core",
+      "description": "A component for recipes. It keeps the game's parts box and has a recipe of its own.",
+      "recipe": { "DA_Part_LogicChip": 1, "DA_Part_BatteryCell": 2 },
+      "unlock": true
+    },
+    {
+      "name": "DA_ItemExample_Hammer",
+      "like": "DA_Equipment_Melee_Crowbar",
+      "title": "Example Hammer",
+      "description": "A melee weapon with its own model. It strikes like the crowbar.",
+      "model": "hammer.glb",
+      "recipe": { "DA_Material_Iron": 4, "DA_Part_AlloyFrame": 1 },
+      "unlock": true
+    }
+  ]
+}

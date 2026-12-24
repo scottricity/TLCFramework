@@ -1,0 +1,46 @@
+# settings
+guess=true determine=true
+type Map blueprint=false editor=false folders: 
+type PrimaryAssetLabel blueprint=false editor=true folders: /Game
+type GameFeatureData blueprint=false editor=false folders: /Game/Unused
+type Consumable blueprint=false editor=false folders: /Game/Data/Assets/Consumables | /Game/Data/Assets/HumanGrow/Seeds
+type Quest blueprint=false editor=false folders: /Game/Data/Assets/Quests
+type ItemCategory blueprint=false editor=false folders: /Game/Data/Assets/ItemCategories
+type Item blueprint=false editor=false folders: /Game/Data/Assets/Items | /Game/Data/Assets/Weapon | /Game/Data/Assets/Materials | /Game/Data/Assets/Addons | /Game/Data/Assets/Modules | /Game/Data/Assets/Parts | /Game/Data/Assets/Trash | /Game/Data/Assets/Attachments | /Game/Data/Assets/Ammo | /Game/Data/Assets/Props | /Game/Data/Assets/Cable | /Game/Data/Assets/HumanGrow | /Game/Data/Assets | /Game/Data/Assets/Pigments
+type Equipment blueprint=false editor=false folders: /Game/Data/Assets/Equipment | /Game/Data/Assets/Equipment/Back | /Game/Data/Assets/Equipment/Chest | /Game/Data/Assets/Equipment/Hands | /Game/Data/Assets/Equipment/Head | /Game/Data/Assets/Equipment/Legs | /Game/Data/Assets/Equipment/Shoulder | /Game/Data/Assets/Equipment/Waist | /Game/Data/Assets/Weapon
+type Payload blueprint=false editor=false folders: /Game/Data/Assets/Payload
+type SurvivalAttribute blueprint=false editor=false folders: /Game/Data/Assets/SurvivalAttribute
+type Cable blueprint=false editor=false folders: /Game/Data/Assets/Cable
+type Location blueprint=false editor=false folders: /Game/Data/Assets/Locations
+type Stat blueprint=false editor=false folders: /Game/Data/Assets/Stats
+type Achievement blueprint=false editor=false folders: /Game/Data/Assets/Stats
+type LogReport blueprint=false editor=false folders: /Game/Data/Assets/LogReport
+type Skill blueprint=false editor=false folders: /Game/Data/Assets/Skill | /Game/Data/Assets/Skill
+type Preset blueprint=false editor=false folders: /Game/Data/Weather
+type WeaponAttachment blueprint=false editor=false folders: /Game/Data/Assets/Attachments | /Game/Data/Assets/Attachments/Placeholder
+type SwarmTemplate blueprint=false editor=false folders: /Game/Data/SwarmTemplates
+type Enhancer blueprint=false editor=false folders: /Game/Data/Assets/Enhancements
+type FoodSeed blueprint=false editor=false folders: /Game/Data/Assets
+type SubmixSend blueprint=false editor=false folders: /Game/Data/SubmixSendSettings
+type Material blueprint=false editor=false folders: /Game/Data/Assets/Materials | /Game/Data/Assets/MaterialsFood
+type Part blueprint=false editor=false folders: /Game/Data/Assets/Parts
+type MemoryTrait blueprint=false editor=false folders: /Game/Data/Assets/HumanGrow
+type HumanProperty blueprint=false editor=false folders: /Game/Data/Assets/HumanGrow
+type MemoryTraitGroup blueprint=false editor=false folders: /Game/Data/Assets/HumanGrow
+type MemoryTraitClass blueprint=false editor=false folders: /Game/Data/Assets/HumanGrow
+type LogData blueprint=false editor=false folders: /Game/Data/LogData
+type SurvivalGuide blueprint=false editor=false folders: /Game/Data/Assets/SurvivalGuides
+type RocketReward blueprint=false editor=false folders: /Game/Data/RocketRewards
+type Cartridge blueprint=false editor=false folders: /Game/Data/Assets/Cartridges
+type Macro blueprint=false editor=false folders: /Game/Data/Assets/Macros
+type SampleData blueprint=false editor=false folders: /Game/Data/Assets/SampleData
+type GeometryCollection blueprint=false editor=false folders: /Game/GeometryCollections
+type UITheme blueprint=false editor=false folders: /Game/UI/Theme
+# id of /Game/Data/Assets/Equipment/Hands/DA_Equipment_RepairTool.DA_Equipment_RepairTool
+VoyageItemHandEquipment /Game/Data/Assets/Equipment/Hands/DA_Equipment_RepairTool.DA_Equipment_RepairTool class=Class /Script/Voyage.VoyageItemHandEquipment type=Equipment name=DA_Equipment_RepairTool
+# id of /Game/Data/Assets/Materials/DA_Material_Iron.DA_Material_Iron
+VoyageItemMaterial /Game/Data/Assets/Materials/DA_Material_Iron.DA_Material_Iron class=Class /Script/Voyage.VoyageItemMaterial type=Material name=DA_Material_Iron
+# id of /Game/TLC/Projector/DA_RoundProjector.DA_RoundProjector
+VoyageItem /Game/TLC/Projector/DA_RoundProjector.DA_RoundProjector class=Class /Script/Voyage.VoyageItem type=None name=None
+# id of /Game/TLC/Saber/DA_LightsaberMelee.DA_LightsaberMelee
+VoyageItemMeleeWeapon /Game/TLC/Saber/DA_LightsaberMelee.DA_LightsaberMelee class=Class /Script/Voyage.VoyageItemMeleeWeapon type=None name=None

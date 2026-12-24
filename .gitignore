@@ -1,0 +1,29 @@
+# this computer only
+/settings.json
+/tools/ue4ss/
+/tools/oo2core*
+__pycache__/
+# read from the game: made by tools/setup.py and the tools; never share these
+/tools/reflect/classes.txt
+/tools/reflect/cooked/script.txt
+/tools/reflect/cooked/x/
+/tools/items/schema.txt
+/tools/paints/cache/
+/tools/playermodel/cache/
+/exports/
+# what you make
+/paints/
+/playermodels/
+/cartridges/
+/framework/paks/*
+!/framework/paks/TLCItems_P.utoc
+!/framework/paks/TLCItems_P.ucas
+/framework/TLCFramework/settings.lua
+/framework/TLCFramework/mods/*
+!/framework/TLCFramework/mods/Example/
+!/framework/TLCFramework/mods/PlayerModels/
+/framework/TLCFramework/mods/PlayerModels/models/*
+!/framework/TLCFramework/mods/PlayerModels/models/README.txt
+/ue/ItemProject/
+/ue/PlayerProject/
+/ue/work/

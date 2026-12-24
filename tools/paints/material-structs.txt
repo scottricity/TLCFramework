@@ -1,0 +1,104 @@
+struct MaterialInstanceBasePropertyOverrides size 0x28
+    Bool bOverride_OpacityMaskClipValue 0x1 
+    Bool bOverride_BlendMode 0x1 
+    Bool bOverride_ShadingModel 0x1 
+    Bool bOverride_DitheredLODTransition 0x1 
+    Bool bOverride_CastDynamicShadowAsMasked 0x1 
+    Bool bOverride_TwoSided 0x1 
+    Bool bOverride_bIsThinSurface 0x1 
+    Bool bOverride_OutputTranslucentVelocity 0x1 
+    Bool bOverride_bHasPixelAnimation 0x1 
+    Bool bOverride_bEnableTessellation 0x1 
+    Bool bOverride_DisplacementScaling 0x1 
+    Bool bOverride_bEnableDisplacementFade 0x1 
+    Bool bOverride_DisplacementFadeRange 0x1 
+    Bool bOverride_MaxWorldPositionOffsetDisplacement 0x1 
+    Bool bOverride_CompatibleWithLumenCardSharing 0x1 
+    UInt32 bOverride_UsageFlags 0x4 
+    Bool TwoSided 0x1 
+    Bool bIsThinSurface 0x1 
+    Bool DitheredLODTransition 0x1 
+    Bool bCastDynamicShadowAsMasked 0x1 
+    Bool bOutputTranslucentVelocity 0x1 
+    Bool bHasPixelAnimation 0x1 
+    Bool bEnableTessellation 0x1 
+    Bool bEnableDisplacementFade 0x1 
+    Bool bCompatibleWithLumenCardSharing 0x1 
+    Byte BlendMode 0xa EBlendMode
+    Byte ShadingModel 0xb EMaterialShadingModel
+    Float OpacityMaskClipValue 0xc 
+    Struct DisplacementScaling 0x10 DisplacementScaling
+    Struct DisplacementFadeRange 0x18 DisplacementFadeRange
+    Float MaxWorldPositionOffsetDisplacement 0x20 
+    UInt32 UsageFlags 0x24 
+struct MaterialLayersFunctionsRuntimeData size 0x30
+    Object Layers 0x0 MaterialFunctionInterface
+    Array Layers 0x0 
+    Object Blends 0x0 MaterialFunctionInterface
+    Array Blends 0x10 
+struct MaterialParameterInfo size 0x10
+    Name Name 0x0 
+    Byte Association 0x8 EMaterialParameterAssociation
+    Int Index 0xc 
+struct StaticParameterBase size 0x24
+    Struct ParameterInfo 0x0 MaterialParameterInfo
+    Bool bOverride 0x1 
+    Struct ExpressionGUID 0x14 Guid
+struct StaticSwitchParameter size 0x28
+    Bool Value 0x1 
+struct StaticParameterSetRuntimeData size 0x48
+    Struct StaticSwitchParameters 0x0 StaticSwitchParameter
+    Array StaticSwitchParameters 0x0 
+    Struct MaterialLayers 0x10 MaterialLayersFunctionsRuntimeData
+    Bool bHasMaterialLayers 0x1 
+struct DisplacementScaling size 0x8
+    Float Magnitude 0x0 
+    Float Center 0x4 
+struct DisplacementFadeRange size 0x8
+    Float StartSizePixels 0x0 
+    Float EndSizePixels 0x4 
+struct ScalarParameterValue size 0x24
+    Struct ParameterInfo 0x0 MaterialParameterInfo
+    Float ParameterValue 0x10 
+    Struct ExpressionGUID 0x14 Guid
+struct VectorParameterValue size 0x30
+    Struct ParameterInfo 0x0 MaterialParameterInfo
+    Struct ParameterValue 0x10 LinearColor
+    Struct ExpressionGUID 0x20 Guid
+struct DoubleVectorParameterValue size 0x40
+    Struct ParameterInfo 0x0 MaterialParameterInfo
+    Struct ParameterValue 0x10 Vector4d
+    Struct ExpressionGUID 0x30 Guid
+struct TextureParameterValue size 0x28
+    Struct ParameterInfo 0x0 MaterialParameterInfo
+    Object ParameterValue 0x10 Texture
+    Struct ExpressionGUID 0x18 Guid
+struct RuntimeVirtualTextureParameterValue size 0x28
+    Struct ParameterInfo 0x0 MaterialParameterInfo
+    Object ParameterValue 0x10 RuntimeVirtualTexture
+    Struct ExpressionGUID 0x18 Guid
+struct FontParameterValue size 0x30
+    Struct ParameterInfo 0x0 MaterialParameterInfo
+    Object FontValue 0x10 Font
+    Int FontPage 0x18 
+    Struct ExpressionGUID 0x1c Guid
+struct UserSceneTextureOverride size 0x10
+    Name Key 0x0 
+    Name Value 0x8 
+struct LightmassMaterialInterfaceSettings size 0x10
+    Float EmissiveBoost 0x0 
+    Float DiffuseBoost 0x4 
+    Float ExportResolutionScale 0x8 
+    Bool bCastShadowAsMasked 0x1 
+    Bool bOverrideCastShadowAsMasked 0x1 
+    Bool bOverrideEmissiveBoost 0x1 
+    Bool bOverrideDiffuseBoost 0x1 
+    Bool bOverrideExportResolutionScale 0x1 
+struct MaterialTextureInfo size 0x10
+    Float SamplingScale 0x0 
+    Int UVChannelIndex 0x4 
+    Name TextureName 0x8 
+struct MaterialOverrideNanite size 0x38
+    Bool bEnableOverride 0x1 
+    Object OverrideMaterial 0x8 MaterialInterface
+    SoftObject OverrideMaterialRef 0x10 MaterialInterface
